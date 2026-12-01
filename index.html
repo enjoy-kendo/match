@@ -49,8 +49,10 @@
         }
         .toggle-form-btn:hover { background-color: #23272b; }
 
-        /* 各ページコンテナの共通スタイル（画面プレビュー用：明朝体を適用） */
+        /* 各ページコンテナの共通スタイル（画面プレビュー用：明朝体を適用・PCで広がりすぎないよう制限） */
         .page { 
+            max-width: 794px; /* A4縦相当の幅に制限 */
+            box-sizing: border-box;
             margin-bottom: 20px; 
             font-family: "Hiragino Mincho ProN", "Yu Mincho", "MS PMincho", serif;
         }
@@ -78,9 +80,9 @@
         .match-num { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #000; text-align: center; width: 100%; pointer-events: none; font-size: 10px; }
         
         .match-list-container { display: flex; flex-direction: row; flex-wrap: wrap; gap: 10px; }
-        .print-col-1 { min-width: 50%; max-width: 50%; }
-        .print-col-2 { min-width: 44%; flex: 1; }
-        .print-col-3 { min-width: 31%; max-width: 32%; flex: 1; }
+        .print-col-1 { width: 50%; max-width: 50%; box-sizing: border-box; }
+        .print-col-2 { min-width: 44%; flex: 1; box-sizing: border-box; }
+        .print-col-3 { min-width: 31%; max-width: 32%; flex: 1; box-sizing: border-box; }
 
         .match-list-container table th,
         .match-list-container table td {
@@ -151,6 +153,8 @@
             @page { size: A4 portrait; margin: 2mm 5mm 1mm 5mm; }
 
             .page {
+                max-width: none !important;
+                width: 100% !important;
                 margin-top: 0 !important;
                 margin-bottom: 0 !important;
                 position: relative !important;
@@ -218,7 +222,7 @@
             .print-only { display: table-cell !important; width: 20px !important; font-size: 8px !important; padding: 0 !important; }
             .diagonal-line { background: #eee !important; background-image: linear-gradient(to top right, transparent 49%, #666 50%, #666 51%, transparent 52%) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
             .match-list-container { display: flex; flex-direction: row; flex-wrap: wrap; gap: 10px; }
-            .print-col-1 { min-width: 50% !important; max-width: 50% !important; }
+            .print-col-1 { width: 50% !important; min-width: 50% !important; max-width: 50% !important; }
             .print-col-2 { min-width: 44% !important; }
             .print-col-3 { min-width: 29% !important; }
 
